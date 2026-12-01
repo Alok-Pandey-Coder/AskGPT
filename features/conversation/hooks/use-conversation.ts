@@ -64,7 +64,7 @@ export function useDeleteConversation(activeId?: string) {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: (id: string) => deleteConversation(id),
+    mutationFn: (id: string) => deleteconversation(id),
     onSuccess: ({ id }) => {
       void queryClient.invalidateQueries({
         queryKey: queryKeys.conversations.all,
