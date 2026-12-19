@@ -2,7 +2,6 @@
 
 import {prisma} from "@/lib/db"
 import { requireUser } from "@/features/auth/action/require-user";
-import { assert } from 'console';
 import { revalidatePath } from 'next/cache';
 export type ConversationListItem = {
   id: string;

@@ -2,7 +2,6 @@
 
 import { currentUser } from "@clerk/nextjs/server"
 import {prisma} from "@/lib/db"
-import type {User} from "@/lib/generated/prisma/client"
 
 export async function onBoard() {
   const clerkUser = await currentUser()
@@ -11,7 +10,10 @@ export async function onBoard() {
     throw new Error("Unauthorized")
   }
 
-  const email = clerkUser.emailAddresses[0]?.emailAddress ?? null;
+  const email = clerkUser.emailAddresses[0]?.emailAddress;
+  if (!email) {
+    throw new Error("User email is required")
+  }
 
   return prisma.user.upsert({
     where: {clerkId: clerkUser.id},

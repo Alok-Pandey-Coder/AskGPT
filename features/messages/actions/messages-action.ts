@@ -1,10 +1,8 @@
-import { Conversation, Message } from './../../../lib/generated/prisma/browser';
 "use server"
 import { revalidatePath } from "next/cache"
 import { requireUser } from "@/features/auth/action/require-user"
 import {prisma} from "@/lib/db"
 import type { MessageRole } from "@/lib/generated/prisma/client"
-import {z} from "zod"
 
 export type MessageItem = {
   id: string;
