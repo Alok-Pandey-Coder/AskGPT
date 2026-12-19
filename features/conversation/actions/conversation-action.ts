@@ -1,5 +1,3 @@
-import { Conversation } from './../../../lib/generated/prisma/browser';
-import { ChartConfig } from './../../../components/ui/chart';
 "use server"
 
 import {prisma} from "@/lib/db"
@@ -19,7 +17,7 @@ export type ConversationListItem = {
 export async function listConversations():Promise<ConversationListItem[]> {
   const user = await requireUser()
 
-  return prisma.converstaion.findMany({
+  return prisma.conversation.findMany({
     where: {userId: user.id, isArchived: false},
     orderBy: [{isPinned: "desc"}, {lastMessageAt: "desc"}],
     select: {
@@ -91,4 +89,10 @@ export async function updateConversation(
   revalidatePath("/");
   revalidatePath(`/c/${conversationId}`);
   return conversation;
+}
+
+export async function getConversation(conversationId: string) {
+  const user = await requireUser()
+
+  return assertOwnsConversation(conversationId, user.id)
 }
